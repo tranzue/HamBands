@@ -58,9 +58,19 @@ func rateBands(sfi: Double, kIndex: Double) -> [BandCondition] {
             note: kIndex <= 3 ? "Quiet geomagnetic" : kIndex <= 4 ? "Minor disturbance" : "Active/stormy"
         ),
         BandCondition(
+            band: "17m",
+            rating: sfi >= 110 && kIndex <= 3 ? .good : sfi >= 90 && kIndex <= 4 ? .fair : .poor,
+            note: sfi >= 110 ? "WARC band, no contests" : "Needs more flux"
+        ),
+        BandCondition(
             band: "20m",
             rating: sfi >= 100 && kIndex <= 3 ? .good : kIndex <= 5 ? .fair : .poor,
             note: "Reliable workhorse band"
+        ),
+        BandCondition(
+            band: "30m",
+            rating: kIndex <= 3 ? .good : kIndex <= 5 ? .fair : .poor,
+            note: "Day & night, CW/digital"
         ),
         BandCondition(
             band: "40m",
