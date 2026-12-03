@@ -221,17 +221,17 @@ struct BandsMediumView: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
 
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: 2) {
                 ForEach(entry.bands) { band in
                     HStack(spacing: 6) {
                         Circle()
                             .fill(band.rating.color)
                             .frame(width: 8, height: 8)
                         Text(band.band)
-                            .font(.system(size: 12, weight: .semibold, design: .monospaced))
+                            .font(.system(size: 11, weight: .semibold, design: .monospaced))
                             .frame(width: 30, alignment: .leading)
                         Text(band.rating.rawValue)
-                            .font(.system(size: 11))
+                            .font(.system(size: 10))
                             .foregroundStyle(.secondary)
                     }
                 }
